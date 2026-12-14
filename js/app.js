@@ -35,7 +35,7 @@ function renderEvents(list) {
   for (var i = 0; i < list.length; i++) {
     var ev = list[i];
     var status;
-    if (ev.spotsLeft = 0) {
+    if ((ev.spotsLeft = 0)) {
       status = 'Full';
     } else {
       status = ev.spotsLeft + ' spots left';
@@ -55,7 +55,8 @@ function renderEvents(list) {
 function fillEventSelect() {
   var select = document.getElementById('event-select');
   for (var i = 0; i < events.length; i++) {
-    select.innerHTML += '<option value="' + events[i].id + '">' + events[i].title + '</option>';
+    select.innerHTML +=
+      '<option value="' + events[i].id + '">' + events[i].title + '</option>';
   }
 }
 
@@ -97,12 +98,13 @@ for (var b = 0; b < buttons.length; b++) {
 
 // weather for the centre (Toronto)
 function loadWeather() {
-  fetch('http://api.open-meteo.com/v1/forecast?latitude=43.65&longitude=-79.38&current=temperature_2m')
-    .then(function (response) {
-      var data = response.json();
-      document.getElementById('weather').innerHTML =
-        'Today at the centre: ' + data.current.temperature_2m + '&deg;C';
-    });
+  fetch(
+    'http://api.open-meteo.com/v1/forecast?latitude=43.65&longitude=-79.38&current=temperature_2m',
+  ).then(async function (response) {
+    var data = await response.json();
+    document.getElementById('weather').innerHTML =
+      'Today at the centre: ' + data.current.temperature_2m + '&deg;C';
+  });
 }
 
 // RSVP form
@@ -123,7 +125,8 @@ document.getElementById('rsvp-form').addEventListener('submit', function (e) {
   rsvps.push({ name: name, email: email, event: ev.title });
   localStorage.setItem('rsvps', rsvps);
 
-  document.getElementById('success').innerHTML = 'Thanks ' + name + ', see you there!';
+  document.getElementById('success').innerHTML =
+    'Thanks ' + name + ', see you there!';
   renderRecent();
 });
 
@@ -132,7 +135,8 @@ function renderRecent() {
   var list = document.getElementById('recent-list');
   list.innerHTML = '';
   for (var i = 0; i < rsvps.length; i++) {
-    list.innerHTML += '<li>' + rsvps[i].name + ' is going to ' + rsvps[i].event + '</li>';
+    list.innerHTML +=
+      '<li>' + rsvps[i].name + ' is going to ' + rsvps[i].event + '</li>';
   }
 }
 
