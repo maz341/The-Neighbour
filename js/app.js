@@ -8,18 +8,20 @@ console.log('newsletter key loaded', NEWSLETTER_API_KEY);
 var events = [];
 var rsvps = [];
 
-function loadEvents() {
-  fetch('data/events.json')
-    .then(function (response) {
-      return response.json();
-    })
-    .then(function (data) {
-      events = data;
-      sortEvents();
-      renderEvents(events);
-      fillEventSelect();
-      console.log('events', events);
-    });
+async function loadEvents() {
+  const localStorage = 'data/events.json';
+
+  const response = await fetch(localStorage);
+  if (!response.ok) {
+    throw new Error("Can't fetch data");
+  }
+  const data = await response.json();
+  events = data;
+
+  sortEvents();
+  renderEvents(events);
+  fillEventSelect();
+  console.log('events', events);
 }
 
 function sortEvents() {
@@ -99,7 +101,7 @@ for (var b = 0; b < buttons.length; b++) {
 // weather for the centre (Toronto)
 async function loadWeather() {
   const url =
-    'http://api.open-meteo.com/v1/forescast?latitude=43.65&longitude=-79.38&current=temperature_2m';
+    'http://api.open-meteo.com/v1/forecast?latitude=43.65&longitude=-79.38&current=temperature_2m';
 
   const weather = document.getElementById('weather');
   weather.innerHTML = weatherLaoding();
