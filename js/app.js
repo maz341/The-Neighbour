@@ -163,7 +163,7 @@ document.getElementById('rsvp-form').addEventListener('submit', function (e) {
 });
 
 function renderRecent() {
-  rsvps = JSON.parse(localStorage.getItem('rsvps')) || [];
+  const rsvps = JSON.parse(localStorage.getItem('rsvps')) || [];
   var list = document.getElementById('recent-list');
   list.innerHTML = '';
   for (var i = 0; i < rsvps.length; i++) {
