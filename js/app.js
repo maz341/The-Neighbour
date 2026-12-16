@@ -3,7 +3,7 @@
 
 // TODO: move this somewhere safe before launch
 var NEWSLETTER_API_KEY = 'DEMO-KEY-not-real-123';
-console.log('newsletter key loaded', NEWSLETTER_API_KEY);
+console.log('newsletter key loaded' + NEWSLETTER_API_KEY);
 
 var events = [];
 var rsvps = [];
@@ -101,7 +101,7 @@ for (var b = 0; b < buttons.length; b++) {
 // weather for the centre (Toronto)
 async function loadWeather() {
   const url =
-    'http://api.open-meteo.com/v1/forecast?latitude=43.65&longitude=-79.38&current=temperature_2m';
+    'https://api.open-meteo.com/v1/forecast?latitude=43.65&longitude=-79.38&current=temperature_2m';
 
   const weather = document.getElementById('weather');
   weather.innerHTML = weatherLaoding();

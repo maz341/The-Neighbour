@@ -10,7 +10,10 @@ SEO 82
 Loading Weather wasn't working so i fix it but putting async and await
 I put loading state (shimmer) in loading Weather and on error state i made error state (UI).
 
+<!--  -->
+<!--  -->
 <!-- Features -->
+<!--  -->
 
 1. Favourite an event (use localStorage)
 2. Dark Mode

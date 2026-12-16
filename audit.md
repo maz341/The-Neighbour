@@ -195,3 +195,20 @@ Submitting the form reloads the page and clears the confirmation message.
 **Who it affects:** anyone submitting an RSVP
 
 **Root Cause:** The submit listener never calls `e.preventDefault()`, so the browser proceeds with normal form navigation.
+<br>
+
+## Issue 11 — RSVP Variable Is Not Declared
+
+**Description (The What)**
+
+Inside the `renderRecent()` method, the variable `rsvps` is used without being declared, which may cause a `ReferenceError` when the function executes.
+
+**Severity:** HIGH
+
+**Location:** `js/app.js`, line 165
+
+**Evidence:** The statement `rsvps = JSON.parse(localStorage.getItem('rsvps')) || [];` assigns a value to `rsvps` without declaring it using `let`, `const`, or `var`.
+
+**Who it affects:** Anyone accessing the recent RSVP functionality.
+
+**Root Cause:** The variable `rsvps` is not declared before assignment. This can cause a `ReferenceError` in strict mode and may result in unexpected global variable creation otherwise.
