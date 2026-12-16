@@ -37,7 +37,7 @@ function renderEvents(list) {
   for (var i = 0; i < list.length; i++) {
     var ev = list[i];
     var status;
-    if ((ev.spotsLeft = 0)) {
+    if (ev.spotsLeft === 0) {
       status = 'Full';
     } else {
       status = ev.spotsLeft + ' spots left';
